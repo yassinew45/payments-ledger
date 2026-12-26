@@ -1,0 +1,148 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-accounts-table
+      author: yassine
+      changes:
+        - createTable:
+            tableName: account
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: account_number
+                  type: varchar(34)
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: owner_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: currency
+                  type: varchar(3)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  defaultValueComputed: now()
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: 002-create-transfers-table
+      author: yassine
+      changes:
+        - createTable:
+            tableName: transfer
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: from_account_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: to_account_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: amount
+                  type: numeric(19,4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: currency
+                  type: varchar(3)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: idempotency_key
+                  type: varchar(255)
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  defaultValueComputed: now()
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: transfer
+            baseColumnNames: from_account_id
+            referencedTableName: account
+            referencedColumnNames: id
+            constraintName: fk_transfer_from_account
+        - addForeignKeyConstraint:
+            baseTableName: transfer
+            baseColumnNames: to_account_id
+            referencedTableName: account
+            referencedColumnNames: id
+            constraintName: fk_transfer_to_account
+  - changeSet:
+      id: 003-create-ledger_entries-table
+      author: yassine
+      changes:
+        - createTable:
+            tableName: ledger_entry
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: transfer_id
+                  type: uuid
+                  constraints:
+                    nullable: true
+              - column:
+                  name: account_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: amount
+                  type: numeric(19,4)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  defaultValueComputed: now()
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: ledger_entry
+            baseColumnNames: transfer_id
+            referencedTableName: transfer
+            referencedColumnNames: id
+            constraintName: fk_ledger_entry_transfer
+        - addForeignKeyConstraint:
+            baseTableName: ledger_entry
+            baseColumnNames: account_id
+            referencedTableName: account
+            referencedColumnNames: id
+            constraintName: fk_ledger_entry_account
+        - createIndex:
+            tableName: ledger_entry
+            indexName: idx_ledger_entry_account_id
+            columns:
+              - column:
+                  name: account_id

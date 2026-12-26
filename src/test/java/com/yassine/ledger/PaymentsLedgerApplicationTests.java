@@ -1,4 +1,4 @@
-package com.yassine.payments_ledger;
+package com.yassine.ledger;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

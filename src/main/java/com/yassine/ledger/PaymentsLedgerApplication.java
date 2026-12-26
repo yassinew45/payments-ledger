@@ -1,4 +1,4 @@
-package com.yassine.payments_ledger;
+package com.yassine.ledger;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

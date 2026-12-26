@@ -5,6 +5,9 @@ spring:
     url: jdbc:postgresql://localhost:5432/ledger
     username: ledger
     password: ledger
+  jpa:
+    hibernate:
+      ddl-auto: validate
 
 management:
   endpoints:
@@ -13,5 +16,4 @@ management:
         include: health,info,metrics
   endpoint:
     health:
-      probes:
-        enabled: true
+      show-details: always

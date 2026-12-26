@@ -1,4 +1,4 @@
-package com.yassine.payments_ledger.config;
+package com.yassine.ledger.config;
 
 import org.springframework.boot.SpringBootVersion;
 import org.springframework.boot.actuate.info.Info;
